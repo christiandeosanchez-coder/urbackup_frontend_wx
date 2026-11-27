@@ -56,7 +56,11 @@ jobs:
           $wx = "$env:GITHUB_WORKSPACE\wx"
           $env:WxWidgetsIncludeDir = "$wx\include;$wx\include\msvc"
           $env:WxWidgetsLibDir = "$wx\lib"
-          msbuild UrBackupClientGUI.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0
+          msbuild UrBackupClientGUI.vcxproj `
+            /p:Configuration=Release `
+            /p:Platform=x64 `
+            /p:PlatformToolset=v143 `
+            /p:RuntimeLibrary=MultiThreadedDLL
 
       - name: List built exe files
         shell: pwsh
