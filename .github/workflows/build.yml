@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  WX_VERSION: 3.0.5     # 3.0.5 avoids duplicate wxLANGUAGE_* enum values in 3.1.6+
+  WX_VERSION: 3.1.5     # 3.1.5 produces wxbase31u.lib without the 3.1.6+ duplicate enum errors
   WX_RUNTIME: dynamic   # switch to "static" if the link step reports LNK2038 runtime mismatch
 
 jobs:
