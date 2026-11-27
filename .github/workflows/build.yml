@@ -18,14 +18,13 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
-          toolset: 14.3
 
       - name: Cache wxWidgets
         id: wxcache
         uses: actions/cache@v4
         with:
           path: wx
-          key: wx-${{ env.WX_VERSION }}-x64-v143-${{ env.WX_RUNTIME }}
+          key: wx-${{ env.WX_VERSION }}-x64-${{ env.WX_RUNTIME }}
 
       - name: Download wxWidgets
         if: steps.wxcache.outputs.cache-hit != 'true'
@@ -57,7 +56,7 @@ jobs:
           $wx = "$env:GITHUB_WORKSPACE\wx"
           $env:WxWidgetsIncludeDir = "$wx\include;$wx\include\msvc"
           $env:WxWidgetsLibDir = "$wx\lib"
-          msbuild UrBackupClientGUI.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+          msbuild UrBackupClientGUI.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145
 
       - name: List built exe files
         shell: pwsh
